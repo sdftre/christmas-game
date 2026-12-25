@@ -65,6 +65,7 @@ body{position:fixed;inset:0;color:var(--ink);font:16px/1.5 Galmuri11,"Apple SD G
 #receipt li{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px}
 #receipt li canvas{width:64px;height:64px;image-rendering:pixelated}
 #receipt p{text-align:center;word-break:keep-all;padding:14px 0 12px}
+#receipt #r-note{padding:0 0 14px;font-weight:700;color:var(--red)}
 #code{display:block;width:100%;height:38px;border:0;background:repeating-linear-gradient(90deg,#3a2a3c 0 2px,transparent 2px 5px,#3a2a3c 5px 9px,transparent 9px 11px,#3a2a3c 11px 12px,transparent 12px 16px)}
 @media(prefers-reduced-motion:reduce){#tap.on{animation:none}}
 </style>
@@ -87,7 +88,7 @@ body{position:fixed;inset:0;color:var(--ink);font:16px/1.5 Galmuri11,"Apple SD G
   <button id="skip" hidden>건너뛰기</button>
   <div id="paper" hidden><section id="receipt" aria-label="당첨 영수증"><h1></h1>
     <dl><dt>날짜</dt><dd id="r-date"></dd><dt>명중률</dt><dd id="r-rate"></dd></dl><ul id="r-list"></ul>
-    <dl><dt>수령 방법</dt><dd id="r-how"></dd></dl><p id="r-end"></p><div id="code"></div></section><button id="again">다시 하기</button></div>
+    <dl><dt>수령 방법</dt><dd id="r-how"></dd></dl><p id="r-end"></p><p id="r-note"></p><div id="code"></div></section><button id="again">다시 하기</button></div>
   <div id="flash"></div>
 </div>
 <script src="three.min.js"></script>
@@ -102,7 +103,7 @@ const LINES = {
   miss:     ['ㅋㅎㅋㅎㅋㅎㅋㅎ', 'ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ', '어디봄'],
   mercy:    ['좀 못하긴 하네', '가만히 있어 볼게'],
   over:     ['인정 하겠습니다.'],
-  receipt:  {title:'당첨 영수증', how:'루돌프 컨디션에 따라 다름', end:'올해도 고생 많았어, 메리 크리스마스'}
+  receipt:  {title:'당첨 영수증', how:'루돌프 컨디션에 따라 다름', end:'올해도 고생 많았어, 메리 크리스마스', note:'이 화면을 캡쳐해서 전송하면 소정의 경품이 배송됩니다.'}
 };
 const GIFTS = {doll:'귀여운 인형', noodle:'볶음너구리', coffee:'코코넛 커피'};   // 나오는 순서는 매번 랜덤
 const GOAL = 15, TREE = 10;   // 명중 목표, 트리 전구 층 수
@@ -466,7 +467,7 @@ const floaters=[];
 async function receipt(){
   S.mode='done'; $('cover').hidden=true; $('skip').hidden=true; $('sound').hidden=true;
   try{ await Promise.race([document.fonts.load('700 22px Galmuri11','볶음너구리'),new Promise(ok=>setTimeout(ok,2500))]); }catch(_){}
-  $('receipt').children[0].textContent=LINES.receipt.title; $('r-how').textContent=LINES.receipt.how; $('r-end').textContent=LINES.receipt.end; $('r-date').textContent=run.date;
+  $('receipt').children[0].textContent=LINES.receipt.title; $('r-how').textContent=LINES.receipt.how; $('r-end').textContent=LINES.receipt.end; $('r-note').textContent=LINES.receipt.note; $('r-date').textContent=run.date;
   $('r-rate').textContent=`${Math.round(GOAL/Math.max(GOAL,run.throws)*100)}% (${run.throws}번 중 ${GOAL}번)`;
   const s=new T.Scene(), c=new T.PerspectiveCamera(30,1,.1,20); s.background=new T.Color(0xfffaf0); s.add(new T.HemisphereLight(0xffffff,0xcbb8d8,1)); c.position.set(0,.05,3.7);
   gl.setSize(96,96,false);
